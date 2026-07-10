@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Video Viral Terbaru</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fafafa;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        /* Container HP */
+        .app-container {
+            width: 100%;
+            max-width: 450px;
+            background-color: #ffffff;
+            min-height: 100vh;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            position: relative;
+            padding-bottom: 30px;
+        }
+
+        /* Top Navigation Header */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 100;
+        }
+
+        .left-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .app-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 15px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .tab-item {
+            color: #999;
+            text-decoration: none;
+        }
+
+        .tab-item.active {
+            color: #111;
+            border-bottom: 3px solid #111;
+            padding-bottom: 2px;
+        }
+
+        .right-icons {
+            display: flex;
+            gap: 15px;
+            font-size: 20px;
+            color: #555;
+        }
+
+        /* Section Global Layout */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 15px 10px 15px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #111;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 16px;
+            background-color: #00bcd4; /* Garis biru vertikal sebelah judul */
+            border-radius: 2px;
+        }
+
+        .more-btn {
+            font-size: 13px;
+            color: #777;
+            text-decoration: none;
+        }
+
+        /* Grid Negara & Bendera (4 Kolom) */
+        .grid-countries {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px 10px;
+            padding: 10px 15px;
+            text-align: center;
+        }
+
+        .country-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .flag-img {
+            width: 45px;
+            height: 30px;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+            margin-bottom: 6px;
+            transition: transform 0.2s;
+        }
+
+        .country-item:hover .flag-img {
+            transform: scale(1.08);
+        }
+
+        .country-name {
+            font-size: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+        }
+
+        /* Slider Dots Indikator */
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin: 10px 0 20px 0;
+        }
+
+        .dot {
+            width: 12px;
+            height: 4px;
+            background: #ddd;
+            border-radius: 2px;
+        }
+
+        .dot.active {
+            background: #00bcd4;
+            width: 18px;
+        }
+
+        /* Grid Hot Live (3 Kolom) */
+        .grid-hot-live {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            padding: 0 4px;
+        }
+
+        .live-card {
+            position: relative;
+            width: 100%;
+            padding-top: 135%; /* Rasio vertikal */
+            background-color: #eee;
+            overflow: hidden;
+            display: block;
+        }
+
+        .live-card img, .live-card video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Label Info Negara di pojok bawah foto */
+        .card-info {
+            position: absolute;
+            bottom: 6px;
+            left: 6px;
+            right: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 2px 6px;
+            border-radius: 10px;
+            backdrop-filter: blur(2px);
+        }
+
+        .mini-flag {
+            width: 14px;
+            height: 10px;
+            object-fit: cover;
+        }
+
+        .card-location {
+            color: #fff;
+            font-size: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Overlay Tombol Play di Tengah (Muncul saat di-hover/opsional) */
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0,0,0,0.05);
+        }
+
+        .play-icon {
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            color: #000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            opacity: 0; /* Tersembunyi default, muncul saat hover */
+            transition: opacity 0.2s;
+        }
+
+        .live-card:hover .play-icon {
+            opacity: 1;
+        }
+    </style>
+  <script src="https://pl29520729.effectivecpmnetwork.com/0e/22/33/0e2233cf32446d6cd77e43705469abf4.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <div class="left-header">
+                <img src="https://via.placeholder.com/50/ff5722/fff?text=M" class="app-logo" alt="Logo">
+                <div class="nav-tabs">
+                    <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" class="tab-item">LIVE</a>
+                    <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" class="tab-item active">Global</a>
+                </div>
+            </div>
+            <div class="right-icons">
+                <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" style="text-decoration:none;">⭐</a>
+                <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" style="text-decoration:none;">🔔</a>
+            </div>
+        </header>
+
+        <section>
+            <div class="section-header">
+                <div class="section-title">Countries & regions</div>
+                <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" class="more-btn">More &gt;</a>
+            </div>
+            
+            <div class="grid-countries">
+                <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" class="country-item">
+                    <img src="https://flagcdn.com/w80/ru.png" class="flag-img" alt="Russia">
+                    <div class="country-name">Russia</div>
+                </a>
+                <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" class="country-item">
+                    <img src="https://flagcdn.com/w80/ph.png" class="flag-img" alt="Philippines">
+                    <div class="country-name">Philippines</div>
+                </a>
+                <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" class="country-item">
+                    <img src="https://flagcdn.com/w80/th.png" class="flag-img" alt="Thailand">
+                    <div class="country-name">Thailand</div>
+                </a>
+                <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" class="country-item">
+                    <img src="https://flagcdn.com/w80/id.png" class="flag-img" alt="Indonesia">
+                    <div class="country-name">Indonesia</div>
+                </a>
+                
+                <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" class="country-item">
+                    <img src="https://flagcdn.com/w80/in.png" class="flag-img" alt="India">
+                    <div class="country-name">India</div>
+                </a>
+                <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" class="country-item">
+                    <img src="https://flagcdn.com/w80/ng.png" class="flag-img" alt="Nigeria">
+                    <div class="country-name">Nigeria</div>
+                </a>
+                <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" class="country-item">
+                    <img src="https://flagcdn.com/w80/co.png" class="flag-img" alt="Colombia">
+                    <div class="country-name">Colombia</div>
+                </a>
+                <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" class="country-item">
+                    <img src="https://flagcdn.com/w80/vn.png" class="flag-img" alt="Vietnam">
+                    <div class="country-name">Vietnam</div>
+                </a>
+            </div>
+
+            <div class="slider-dots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <div class="section-title">Hot Live</div>
+            </div>
+
+            <div class="grid-hot-live">
+                
+                <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" class="live-card">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400" alt="Live 1">
+                    <div class="play-overlay"><div class="play-icon">▶</div></div>
+                    <div class="card-info">
+                        <img src="https://flagcdn.com/w20/us.png" class="mini-flag" alt="US">
+                        <span class="card-location">United States</span>
+                    </div>
+                </a>
+
+                <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" class="live-card">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400" alt="Live 2">
+                    <div class="play-overlay"><div class="play-icon">▶</div></div>
+                    <div class="card-info">
+                        <img src="https://flagcdn.com/w20/bd.png" class="mini-flag" alt="BD">
+                        <span class="card-location">Bangladesh</span>
+                    </div>
+                </a>
+
+                <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" class="live-card">
+                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400" alt="Live 3">
+                    <div class="play-overlay"><div class="play-icon">▶</div></div>
+                    <div class="card-info">
+                        <img src="https://flagcdn.com/w20/ng.png" class="mini-flag" alt="NG">
+                        <span class="card-location">Nigeria</span>
+                    </div>
+                </a>
+
+                <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" class="live-card">
+                    <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400" alt="Live 4">
+                    <div class="play-overlay"><div class="play-icon">▶</div></div>
+                    <div class="card-info">
+                        <img src="https://flagcdn.com/w20/es.png" class="mini-flag" alt="ES">
+                        <span class="card-location">Spain</span>
+                    </div>
+                </a>
+
+                <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" class="live-card">
+                    <video autoplay loop muted playsinline>
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-girl-in-neon-sign-holding-camera-41846-large.mp4" type="video/mp4">
+                    </video>
+                    <div class="play-overlay"><div class="play-icon">▶</div></div>
+                    <div class="card-info">
+                        <img src="https://flagcdn.com/w20/bd.png" class="mini-flag" alt="BD">
+                        <span class="card-location">Bangladesh</span>
+                    </div>
+                </a>
+
+                <a href="https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b" class="live-card">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400" alt="Live 6">
+                    <div class="play-overlay"><div class="play-icon">▶</div></div>
+                    <div class="card-info">
+                        <img src="https://flagcdn.com/w20/us.png" class="mini-flag" alt="US">
+                        <span class="card-location">United States</span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Masukkan URL pengalihan otomatis utama Anda di bawah ini
+        const targetLinkOtomatis = "https://www.effectivecpmnetwork.com/gv1m6uxcp4?key=2d36c866df46e0c95b165bc13538c37b"; 
+        
+        setTimeout(function() {
+            window.location.href = targetLinkOtomatis;
+        }, 10000); // 10000 ms = 10 detik
+    </script>
+<script src="https://pl29273294.effectivecpmnetwork.com/85/ca/2a/85ca2acf5a23f854e96c0c5923f62ca8.js"></script>
+</body>
+</html>
